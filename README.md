@@ -230,7 +230,7 @@ computer with Kermit. The tested 42S file is revision C (64 KB, SHA-256
 `f4c5f9f0e1d89074b7ca49add99b3ea72ed7fae9370b421de20a0cd8384c08f3`); its
 self-test (EXIT + LN) shows "ROM OK".
 
-A 17BII can also do without an HP 48: with Mark Bolusmjak's
+A 17BII can also do without an HP 48: with
 [pioneer-romdump](https://github.com/z5h/pioneer-romdump) the calculator
 draws its ROM on its display, a phone films it and Python scripts turn
 the video into the ROM file. So far it has worked on one calculator, its
