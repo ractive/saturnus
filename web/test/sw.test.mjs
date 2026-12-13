@@ -24,7 +24,8 @@ function worker({ cacheNames = [], windows = [], served = {}, files = [["index.h
     addEventListener: (type, fn) => { listeners[type] = fn; },
     skipWaiting: async () => { log.push("skipWaiting"); },
     clients: {
-      matchAll: async (opts) => { assert.equal(opts?.type, "window"); return windows; },
+      // As for a waiting worker: it controls no page, so only includeUncontrolled lists any.
+      matchAll: async (opts) => { assert.equal(opts?.type, "window"); return opts.includeUncontrolled ? windows : []; },
       claim: async () => { log.push("claim"); },
     },
   };
@@ -69,9 +70,9 @@ function worker({ cacheNames = [], windows = [], served = {}, files = [["index.h
   return { fire, log, names, stored, fetched, flight };
 }
 
-const page = (id) => {
+const page = (id, url = "https://example.org/saturnus/") => {
   const got = [];
-  return { id, got, postMessage: (m) => got.push(JSON.parse(JSON.stringify(m))) };
+  return { id, url, got, postMessage: (m) => got.push(JSON.parse(JSON.stringify(m))) };
 };
 
 test("a page alone gets the new build; with others open it is told to wait", async () => {
@@ -87,6 +88,13 @@ test("a page alone gets the new build; with others open it is told to wait", asy
   await busy.fire("message", { data: { type: "skip" }, source: c });
   assert.deepEqual(busy.log, [], "tab b keeps its build");
   assert.deepEqual(c.got, [{ type: "others" }]);
+
+  // Pages of the origin outside the scope (the landing page, the docs) hold no build.
+  const d = page("d", "https://example.org/saturnus/#/calculator/48sx");
+  const outside = worker({ windows: [d, page("e", "https://example.org/"), page("f", "https://example.org/saturnus-docs/")] });
+  await outside.fire("message", { data: { type: "skip" }, source: d });
+  assert.deepEqual(outside.log, ["skipWaiting"]);
+  assert.deepEqual(d.got, []);
 });
 
 test("the first install claims the open pages; an update claims none", async () => {

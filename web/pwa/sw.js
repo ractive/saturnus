@@ -43,7 +43,7 @@ self.addEventListener("install", (event) => {
   // worker and tries again on a later visit): the open pages hear why.
   event.waitUntil(precache().catch(async (err) => {
     const error = String(err?.message ?? err);
-    for (const p of await self.clients.matchAll({ type: "window" })) p.postMessage({ type: "install-failed", build: BUILD, error });
+    for (const p of await scopePages()) p.postMessage({ type: "install-failed", build: BUILD, error });
     throw err;
   }));
 });
@@ -126,9 +126,21 @@ self.addEventListener("message", (event) => {
   else if (event.data?.type === "build") event.source?.postMessage({ type: "build", build: BUILD });
 });
 
-/** Take over only when `source` is the one page open; else tell it so. */
+/**
+ * The open pages of this scope. `includeUncontrolled`: a worker that
+ * installs or waits controls no page yet, so without it the list is
+ * empty. With it the list holds every window of the origin, so pages
+ * outside the scope (the landing page, the docs) are left out: they run
+ * none of this build's files.
+ */
+async function scopePages() {
+  const all = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+  return all.filter((p) => p.url.startsWith(SCOPE.href));
+}
+
+/** Take over only when `source` is the one page of this scope open; else tell it so. */
 async function skipIfAlone(source) {
-  const pages = await self.clients.matchAll({ type: "window" });
+  const pages = await scopePages();
   if (pages.every((p) => p.id === source?.id)) await self.skipWaiting();
   else source?.postMessage({ type: "others" });
 }

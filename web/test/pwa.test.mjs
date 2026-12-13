@@ -8,7 +8,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { Store } from "../store.js";
-import { LOOK_EVERY_MS, StorageChoice, keepScreenOnWhileComputing, lookOnReturn, ownController, serviceWorkerAllowed, watchUpdates } from "../pwa.js";
+import { LOOK_EVERY_MS, StorageChoice, keepScreenOnWhileComputing, lookOnReturn, ownController, serviceWorkerAllowed, takeWaiting, watchUpdates } from "../pwa.js";
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const nav = { serviceWorker: {} };
@@ -270,6 +270,30 @@ test("a new build is offered once installed: waiting, still installing at regist
   reg.found(next);
   next.to("installed");
   assert.deepEqual(offered, [waiting, early, next]);
+});
+
+test("Reload asks the build waiting now, not the one the notice was first shown for; with none waiting it reloads", () => {
+  const asked = (w) => {
+    w.messages = [];
+    w.postMessage = (m) => w.messages.push(m);
+    return w;
+  };
+  const first = asked(fakeWorker("installed"));
+  const reg = fakeRegistration({ waiting: first });
+  let reloads = 0;
+  const loc = { reload: () => { reloads += 1; } };
+  // A second deploy while the notice is shown: its build replaces the waiting one.
+  const second = asked(fakeWorker("installed"));
+  first.to("redundant");
+  reg.waiting = second;
+  assert.equal(takeWaiting(reg, loc), true);
+  assert.deepEqual(second.messages, [{ type: "skip" }]);
+  assert.deepEqual(first.messages, [], "a replaced worker answers nothing: never asked");
+  assert.equal(reloads, 0, "the page reloads when the worker takes over, not before");
+  // Nothing waits any more: the page reloads into the active build.
+  reg.waiting = null;
+  assert.equal(takeWaiting(reg, loc), false);
+  assert.equal(reloads, 1);
 });
 
 test("a new build is looked for on return (shown or focused), at most once per LOOK_EVERY_MS, never while hidden", async () => {

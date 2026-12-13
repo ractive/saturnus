@@ -7,6 +7,17 @@ the desktop app and the web page share one version.
 
 ## Unreleased
 
+- **Fixed: Reload in the "new version" notice did nothing.** When a second
+  new version arrived while the notice was shown, Reload still asked the
+  first one, which the browser had already discarded: the page stayed as
+  it was and the button stayed disabled. Reload now takes the version
+  that is waiting when you press it, and becomes pressable again after
+  ten seconds if nothing happens.
+- **Fixed: Reload no longer takes the new version from under other
+  Saturnus tabs.** With other tabs open the notice is meant to say that
+  they keep their version, and it now does; before, Reload went ahead and
+  the other tabs got the new version's files mid-session. A version that
+  fails to install also reports why in the browser console again.
 - **A second way to get a 17BII's ROM.** The 17BII's page, its "No ROM"
   note in the app, the About dialog and `saturnus rom fetch --model 17bii`
   name [pioneer-romdump](https://github.com/z5h/pioneer-romdump): the
