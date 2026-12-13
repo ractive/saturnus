@@ -127,35 +127,6 @@
    ]
   },
   {
-   "page": "sources/pioneer-romdump",
-   "title": "Bolusmjak, pioneer-romdump: a Pioneer ROM filmed off the display",
-   "authors": [
-    "Mark Bolusmjak"
-   ],
-   "year": 2026,
-   "url": "https://github.com/z5h/pioneer-romdump",
-   "archived": false,
-   "status": "skimmed",
-   "tags": [
-    "pioneer",
-    "rom",
-    "lewis",
-    "lcd"
-   ],
-   "usedFor": [
-    {
-     "page": "hardware/hp17bii",
-     "title": "HP 17BII and HP 17B",
-     "kind": "hardware"
-    },
-    {
-     "page": "hardware/saturn-models",
-     "title": "Saturn-based models: the whole family",
-     "kind": "hardware"
-    }
-   ]
-  },
-  {
    "page": "sources/screen-brittenson",
    "title": "Brittenson, HP48SX screen addresses",
    "authors": [
@@ -3317,6 +3288,35 @@
      "page": "protocols/xmodem-hp",
      "title": "XModem on HP calculators (48G XSEND/XRECV, 49G, XSERV transfers)",
      "kind": "protocol"
+    }
+   ]
+  },
+  {
+   "page": "sources/pioneer-romdump",
+   "title": "pioneer-romdump: a Pioneer ROM filmed off the display",
+   "authors": [
+    "pioneer-romdump contributors"
+   ],
+   "year": 2026,
+   "url": "https://github.com/z5h/pioneer-romdump",
+   "archived": false,
+   "status": "skimmed",
+   "tags": [
+    "pioneer",
+    "rom",
+    "lewis",
+    "lcd"
+   ],
+   "usedFor": [
+    {
+     "page": "hardware/hp17bii",
+     "title": "HP 17BII and HP 17B",
+     "kind": "hardware"
+    },
+    {
+     "page": "hardware/saturn-models",
+     "title": "Saturn-based models: the whole family",
+     "kind": "hardware"
     }
    ]
   },

@@ -92,7 +92,7 @@ Sources:
 - **Method A:** works. Randy Sloyer (2003): "Process is identical to that of the 42S … map the 42S keys … to the same physical 17B/17Bii keys." Source: <https://www.hpmuseum.org/cgi-bin/archv013.cgi?read=47844>
 - **Method B:** works. The 17BII rev B entry has been known since 2003. Giesselink later dumped a 64 KB non-international 17BII himself (2007 forum post, reported in search results; post not read directly, WEAK). Neil Hamilton's 2013 failures were caused by lamp interference.
 - The international 17BII carries a second, optional ROM (Garnier). Giesselink says such images are 96 KB and need about 103 KB free on the HP 48.
-- **Method C (added 2026-12-13): filmed off the display, no HP 48.** Mark Bolusmjak's pioneer-romdump (<https://github.com/z5h/pioneer-romdump>, MIT, 2026; README read only).
+- **Method C (added 2026-12-13): filmed off the display, no HP 48.** pioneer-romdump (<https://github.com/z5h/pioneer-romdump>, MIT, 2026; README read only).
   - A 92-nibble program typed in with the memory scanner at #52000 draws the ROM on the LCD, 512 nibbles per screen; a phone films it (one pass takes about 9.4 minutes; the author's video was 13 minutes); Python scripts rebuild the image and check it against the ROM's checksums.
   - It calls no ROM routine, so no per-revision entry address. Memory is likely lost (only a reset stops it).
   - Status: one success, the author's English 64 KB 17BII. The international 17BII, 17B, 27S and 42S are expected to work but untested.
