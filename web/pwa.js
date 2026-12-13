@@ -31,7 +31,9 @@ export function ownController(controller, loc = location) {
  * yet (it just opened) takes it at once and reloads; one in use shows a
  * notice with Reload, as a reload restarts the calculator. Either is
  * refused while other saturnus pages are open (`others`: they keep their
- * build until all have closed). Resolves to
+ * build until all have closed). Reload takes the build waiting when it is
+ * pressed (`takeWaiting`), which may be a later one than the notice was
+ * first shown for. Resolves to
  * `{build}` once a worker controls the page, or null where none is
  * registered or the site has none (the page served from web/).
  */
@@ -62,14 +64,13 @@ export async function installServiceWorker(host, store) {
   } catch {
     return null; // no sw.js here: the page served from web/
   }
-  const take = (worker) => {
-    reloading = true;
-    worker.postMessage({ type: "skip" });
+  const take = () => {
+    reloading = takeWaiting(reg);
   };
-  const offer = (worker) => {
+  const offer = () => {
     if (!ownController(sw.controller)) return; // the first install: this page is the build
-    if (!touched) take(worker);
-    else showUpdate(() => take(worker));
+    if (!touched) take();
+    else showUpdate(take);
   };
   watchUpdates(reg, offer);
   lookOnReturn(reg);
@@ -85,6 +86,27 @@ export async function installServiceWorker(host, store) {
   store.set({ build });
   return { build };
 }
+
+/**
+ * Ask the build of `reg` that waits now to take over (`skip`, see
+ * web/pwa/sw.js); true if one was asked. Never a worker remembered from
+ * earlier: a build that installs while another waits replaces it, and a
+ * replaced worker answers nothing (two deploys while a page shows the
+ * notice). With none waiting the page simply reloads into whatever build
+ * is active.
+ */
+export function takeWaiting(reg, loc = location) {
+  const worker = reg.waiting;
+  if (!worker) {
+    loc.reload();
+    return false;
+  }
+  worker.postMessage({ type: "skip" });
+  return true;
+}
+
+/** How long Reload stays disabled while the waiting build has not answered, in ms. */
+export const RELOAD_RETRY_MS = 10_000;
 
 /**
  * Call `offer(worker)` for each new build of `reg` once it has installed:
@@ -166,6 +188,8 @@ function showUpdate(reload) {
   now.addEventListener("click", () => {
     now.disabled = true;
     reload();
+    // No reload and no refusal (the worker did not start): let the user try again.
+    setTimeout(() => { now.disabled = false; }, RELOAD_RETRY_MS);
   });
   const row = document.createElement("div");
   row.className = "update-actions";
