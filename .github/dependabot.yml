@@ -28,6 +28,13 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # satx uses jiff because jaq-std already has it in the tree
+      # (crates/satx-cli/Cargo.toml). jaq-std 3.0.4 is on jiff 0.2, so
+      # jiff 1 would build a second copy of it. Remove this once jaq-std
+      # depends on jiff 1.
+      - dependency-name: jiff
+        update-types: ["version-update:semver-major"]
     groups:
       cargo-minor-patch:
         update-types: [minor, patch]
