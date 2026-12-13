@@ -17,11 +17,13 @@ All project knowledge lives in `./kb/` as markdown with YAML frontmatter.
 Read first: `kb/docs/clean-room-rule.md` (non-negotiable),
 `kb/docs/architecture.md`, `kb/docs/knowledge-sources.md`,
 `kb/docs/test-policy.md`, `kb/docs/open-hardware-questions.md`.
-- Decisions: `kb/decision-log.md` holds the decisions already made; do not
-  re-litigate them, add a dated entry to change one. It is too large (over
-  300 KB) to read whole: before working on an area, look its decisions up with
-  `hyalo find '<topic>' --file decision-log.md --granularity section`, then
-  read the hits (`hyalo read decision-log.md --section '<heading>'` or
+- Decisions: `kb/decision-log.md` holds the decisions already made, and
+  `kb/satx/decision-log.md` satx's early ones (up to 2026-10-11; new satx
+  entries go in `kb/decision-log.md`); do not re-litigate them, add a dated
+  entry to change one. The main log is too large (over 300 KB) to read whole:
+  before working on an area, look its decisions up in both logs with
+  `hyalo find '<topic>' --glob '**/decision-log.md' --granularity section`,
+  then read the hits (`hyalo read <file> --section '<heading>'` or
   `--lines A:B`, as the hints say), plus any entries the task names.
 - Iteration plans: `kb/iterations/iteration-N-slug.md`, tasks as checkboxes,
   status `planned` -> `in-progress` -> `completed`.
@@ -57,7 +59,8 @@ The transfer tool (Kermit and XModem to real calculators, Filer to the
 HP 100LX/200LX): `crates/satx-core` (library), `crates/satx-cli` (the `satx`
 binary), and the sans-IO protocol crates `crates/kermit-proto`,
 `crates/xmodem-proto` and `crates/filer-proto`, which must build for
-`wasm32`. Its kb is `kb/satx/`; its backlog items are `kb/backlog/satx-*`.
+`wasm32`. Its kb is `kb/satx/` (early decisions in `kb/satx/decision-log.md`);
+its backlog items are `kb/backlog/satx-*`.
 - The oracle is saturnng in Docker (`tools/saturnng-oracle/`, the black box
   `kb/docs/clean-room-rule.md` allows) with the serial port on TCP. Ports
   4848-4852 belong to its containers (`just satx-oracle-up`); our own
