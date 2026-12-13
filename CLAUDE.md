@@ -15,12 +15,17 @@ session already knows directly.
 # Documentation
 All project knowledge lives in `./kb/` as markdown with YAML frontmatter.
 Read first: `kb/docs/clean-room-rule.md` (non-negotiable),
-`kb/docs/architecture.md`, `kb/decision-log.md`,
-`kb/docs/knowledge-sources.md`, `kb/docs/test-policy.md`,
-`kb/docs/open-hardware-questions.md`.
+`kb/docs/architecture.md`, `kb/docs/knowledge-sources.md`,
+`kb/docs/test-policy.md`, `kb/docs/open-hardware-questions.md`.
+- Decisions: `kb/decision-log.md` holds the decisions already made; do not
+  re-litigate them, add a dated entry to change one. It is too large (over
+  300 KB) to read whole: before working on an area, look its decisions up with
+  `hyalo find '<topic>' --file decision-log.md --granularity section`, then
+  read the hits (`hyalo read decision-log.md --section '<heading>'` or
+  `--lines A:B`, as the hints say), plus any entries the task names.
 - Iteration plans: `kb/iterations/iteration-N-slug.md`, tasks as checkboxes,
   status `planned` -> `in-progress` -> `completed`.
-- Decisions: `kb/decision-log.md`. Research: `kb/research/`. Backlog: `kb/backlog/`.
+- Research: `kb/research/`. Backlog: `kb/backlog/`.
 
 Always use `hyalo` for kb interactions, never Read/Grep/Edit on kb files
 except for body prose: `hyalo summary`, `hyalo find`, `hyalo read <path>`,
