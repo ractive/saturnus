@@ -248,7 +248,8 @@ def main():
             "Gießelink's Emu42 page (hp.giesselink.com/emu42.htm) points to the tools and the "
             "steps. A 17BII's ROM can also be filmed off its display with a phone, without "
             "an HP 48: pioneer-romdump (github.com/z5h/pioneer-romdump), which has worked on "
-            "its author's 17BII. The 19BII's ROM was never published either and "
+            "one calculator so far, its author's English 17BII. The 19BII's ROM was never "
+            "published either and "
             "cannot be read out of the calculator, so there is no download for it.",
         ],
         "sources": sources,

@@ -21,14 +21,20 @@ export function isLive(state) {
 /** The empty state when no model was asked for (`#/calculator`) and none runs. */
 export const NO_CALCULATOR = "No calculator is running.";
 
+/**
+ * A second way to read a model's ROM out, added to its "No ROM" text: the
+ * 17BII's ROM filmed off its display (wiki: sources/pioneer-romdump). The
+ * desktop app's and the CLI's words are `readout_note` in
+ * crates/saturnus-host/src/romid.rs.
+ */
+export const READOUT_NOTES = Object.freeze({
+  "17bii": " A phone camera can do it too (github.com/z5h/pioneer-romdump), so far on one English 17BII.",
+});
+
 /** The empty state's text for `title` (the model's title) and `model`, a model with no ROM. */
 export function noRomText(model, title) {
-  if (model === "17bii") {
-    // A second way, tried on one English 17BII (wiki: sources/pioneer-romdump).
-    return `No ROM for the ${title}. HP never published it: read the ROM out of your own calculator, then choose the file. The Emu42 page (hp.giesselink.com/emu42.htm) explains how with an HP 48; pioneer-romdump (github.com/z5h/pioneer-romdump) does it with a phone camera.`;
-  }
   if (DUMP_ONLY.includes(model)) {
-    return `No ROM for the ${title}. HP never published it: read the ROM out of your own calculator, then choose the file. The Emu42 page (hp.giesselink.com/emu42.htm) explains how.`;
+    return `No ROM for the ${title}. HP never published it: read the ROM out of your own calculator, then choose the file. The Emu42 page (hp.giesselink.com/emu42.htm) explains how.${READOUT_NOTES[model] ?? ""}`;
   }
   if (NO_ROM_SOURCE.includes(model)) {
     return `No ROM for the ${title}. There is no download for it. If you have the file, choose it.`;

@@ -25,8 +25,9 @@ saturnus rom fetch --model 48gx --dir roms
 ```
 
 The 42S, 27S, 17BII, 17B and 28S ROMs were never released: read the ROM
-out of your own calculator (a 17BII's with a phone camera:
-[pioneer-romdump](https://github.com/z5h/pioneer-romdump)). The 19BII cannot read out its own ROM; use a
+out of your own calculator; a 17BII's can also be filmed off its display
+with a phone ([pioneer-romdump](https://github.com/z5h/pioneer-romdump),
+so far on one English 17BII). The 19BII cannot read out its own ROM; use a
 ROM file you already have.
 
 ## What it does
