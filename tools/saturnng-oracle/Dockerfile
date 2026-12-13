@@ -4,7 +4,7 @@
 # Then connect to tcp://localhost:4848 as if it were the calculator's serial port.
 
 # The base image pinned by digest (the multi-arch index of trixie-slim as
-# of 2026-09-18); bump it deliberately for security updates.
+# of 2026-11-30); bump it deliberately for security updates.
 FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS build
 ARG SATURNNG_COMMIT=3f467d2daf0a2c0abc3929a637df77b8e74468aa
 RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
