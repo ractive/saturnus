@@ -36,7 +36,7 @@ pub fn fetch(model: Model, dir: &Path, yes: bool) -> Result<PathBuf> {
              out of your own calculator (hp.giesselink.com/emu42.htm explains how) and \
              pass the file with --rom{}",
             model.name().to_uppercase(),
-            romid::readout_note(model)
+            romid::readout_note(model).map_or(String::new(), |note| format!(". {note}"))
         );
     };
     let wanted = Wanted::from(known);
@@ -97,8 +97,13 @@ mod tests {
         for m in [Model::Hp27s, Model::Hp17bii, Model::Hp17b, Model::Hp28s] {
             let e = fetch(m, Path::new("unused"), true).unwrap_err().to_string();
             assert!(e.contains("your own calculator"), "{e}");
-            // The camera way is the 17BII's only.
+            // The camera way is the 17BII's only, after the sentence about --rom.
             assert_eq!(e.contains("pioneer-romdump"), m == Model::Hp17bii, "{e}");
+            assert_eq!(
+                e.contains("with --rom. A phone camera can read it out too, so far on one English 17BII: github.com/z5h/pioneer-romdump"),
+                m == Model::Hp17bii,
+                "{e}"
+            );
         }
         let e = fetch(Model::Hp19bii, Path::new("unused"), true)
             .unwrap_err()

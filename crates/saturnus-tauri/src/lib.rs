@@ -642,7 +642,7 @@ fn rom_work(
                      of your own calculator, then choose the file (hp.giesselink.com/emu42.htm \
                      explains how){}",
                     model.name().to_uppercase(),
-                    romid::readout_note(model)
+                    romid::readout_note(model).map_or(String::new(), |note| format!(". {note}"))
                 )
             })?;
             if !confirm_download(app, model, known) {

@@ -336,11 +336,12 @@ click after asking. The links come from the table of known ROM files in
 `rom_download` (`web/test/download.test.mjs`). The 42S, 27S, 17BII, 17B
 and 28S ROMs were never published: read them out of your own calculator
 (the 28S's over its infrared printer port into an HP 48, wiki:
-sources/emu42-pioneer-dump; the 17BII's also filmed off its display,
-wiki: sources/pioneer-romdump, which the 17BII's note names). The 19BII's ROM was never published either
-and cannot be read out (it has no memory scanner): the app says there is
-no download and that Saturnus has no way to get it, and runs it from a
-file you already have. These ROM files are accepted in either of the
+sources/emu42-pioneer-dump). A 17BII's ROM can also be filmed off its
+display (wiki: sources/pioneer-romdump); the 17BII's "No ROM" note
+(`norom.js`, `READOUT_NOTES`) names that way too. The 19BII's ROM was
+never published either and cannot be read out (it has no memory
+scanner): the app says there is no download and that Saturnus has no way
+to get it, and runs it from a file you already have. These ROM files are accepted in either of the
 two byte orders they come in (wiki: hardware/saturn-models "ROM image
 forms").
 

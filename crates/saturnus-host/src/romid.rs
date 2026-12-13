@@ -127,16 +127,17 @@ pub fn download(model: Model) -> Option<&'static KnownRom> {
 }
 
 /// A second way to read `model`'s ROM out of the calculator, as a sentence
-/// that follows a "no download" message (it starts with ". "), or "": a
-/// 17BII draws its ROM on its display for a phone to film, reported for
-/// one English 17BII (wiki: sources/pioneer-romdump).
-pub fn readout_note(model: Model) -> &'static str {
+/// without its full stop, for a "no download" message to add: a 17BII
+/// draws its ROM on its display for a phone to film, reported for one
+/// English 17BII (wiki: sources/pioneer-romdump). The web page's words are
+/// `READOUT_NOTES` in web/norom.js.
+pub fn readout_note(model: Model) -> Option<&'static str> {
     match model {
-        Model::Hp17bii => {
-            ". A 17BII's ROM can also be filmed off its display with a phone, without an \
-             HP 48: github.com/z5h/pioneer-romdump"
-        }
-        _ => "",
+        Model::Hp17bii => Some(
+            "A phone camera can read it out too, so far on one English 17BII: \
+             github.com/z5h/pioneer-romdump",
+        ),
+        _ => None,
     }
 }
 

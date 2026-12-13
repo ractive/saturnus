@@ -5,7 +5,7 @@
 
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { MODEL_ORDER, WRITABLE_MODELS, dropNotice, emptyText, isLive, keyAction, noRomText, notCalculatorFiles, orderModels } from "../norom.js";
+import { MODEL_ORDER, READOUT_NOTES, WRITABLE_MODELS, dropNotice, emptyText, isLive, keyAction, noRomText, notCalculatorFiles, orderModels } from "../norom.js";
 
 test("without a ROM a key pulses the empty state", () => {
   const keys = new Set(["on", "enter"]);
@@ -28,8 +28,12 @@ test("the empty state: none asked for, not running, or no ROM; the 42S needs a d
   for (const m of ["27s", "17bii", "17b", "28s"]) {
     assert.match(noRomText(m, m), /HP never published it: read the ROM out of your own calculator/);
     assert.match(noRomText(m, m), /hp\.giesselink\.com\/emu42\.htm/);
-    assert.equal(/pioneer-romdump/.test(noRomText(m, m)), m === "17bii", "the camera way is the 17BII's");
   }
+  // The 17BII's second way is added to the shared text, with what it was tried on.
+  const shared = noRomText("17b", "X");
+  assert.equal(noRomText("17bii", "X"), `${shared}${READOUT_NOTES["17bii"]}`);
+  assert.match(READOUT_NOTES["17bii"], /github\.com\/z5h\/pioneer-romdump\), so far on one English 17BII\.$/);
+  assert.deepEqual(Object.keys(READOUT_NOTES), ["17bii"], "the camera way is the 17BII's");
 });
 
 test("dropped files: the home page's notice, Calculator's refusal", () => {
