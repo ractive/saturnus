@@ -228,7 +228,7 @@ jobs:
           # Only main saves (PRs restore main's caches): PR caches filled
           # the 10 GB Actions cache and evicted main's (kb/docs/ci.md).
           save-if: ${{ github.ref == 'refs/heads/main' }}
-      - uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
+      - uses: taiki-e/install-action@ddbdb3c12fbe943b2930a6348dda5ca57d70454f # v2.90.18
         with:
           tool: wasm-pack@0.15.1
           # Only the checksummed prebuilt binary from install-action's
