@@ -1,22 +1,33 @@
 # saturnus
 
-A headless, clean-room emulator of the HP Saturn calculators (HP48 SX/GX,
-HP49G, later 38G/39G/40G) in Rust. MIT, see `AI_NOTICE`.
+A clean-room emulator of the HP Saturn calculators (HP 48SX/48GX, 49G,
+38G/39G/40G, 42S, 27S, 17B/17BII, 28S, 19BII) in Rust: a headless core with
+a command line, a web app and a desktop app. MIT, see `AI_NOTICE`.
 
 # Agents
-Delegate implementation work to Opus agents (`model: opus`) whenever possible;
-brief them with the iteration file, the kb docs to read and the acceptance
-criteria. The main session reviews.
+Delegate implementation to Opus agents (`model: opus`) when the work splits
+into pieces big enough to repay an agent's start-up reading, such as an
+iteration's tasks or a change to one crate; brief them with the iteration
+file, the kb docs to read and the acceptance criteria. The main session
+reviews. Do small fixes, review fixes and work that leans on what this
+session already knows directly.
 
 # Documentation
 All project knowledge lives in `./kb/` as markdown with YAML frontmatter.
 Read first: `kb/docs/clean-room-rule.md` (non-negotiable),
-`kb/docs/architecture.md`, `kb/decision-log.md`,
-`kb/docs/knowledge-sources.md`, `kb/docs/test-policy.md`,
-`kb/docs/open-hardware-questions.md`.
+`kb/docs/architecture.md`, `kb/docs/knowledge-sources.md`,
+`kb/docs/test-policy.md`, `kb/docs/open-hardware-questions.md`.
+- Decisions: `kb/decision-log.md` holds the decisions already made, and
+  `kb/satx/decision-log.md` satx's early ones (up to 2026-10-11; new satx
+  entries go in `kb/decision-log.md`); do not re-litigate them, add a dated
+  entry to change one. The main log is too large (over 300 KB) to read whole:
+  before working on an area, look its decisions up in both logs with
+  `hyalo find '<topic>' --glob '**/decision-log.md' --granularity section`,
+  then read the hits (`hyalo read <file> --section '<heading>'` or
+  `--lines A:B`, as the hints say), plus any entries the task names.
 - Iteration plans: `kb/iterations/iteration-N-slug.md`, tasks as checkboxes,
   status `planned` -> `in-progress` -> `completed`.
-- Decisions: `kb/decision-log.md`. Research: `kb/research/`. Backlog: `kb/backlog/`.
+- Research: `kb/research/`. Backlog: `kb/backlog/`.
 
 Always use `hyalo` for kb interactions, never Read/Grep/Edit on kb files
 except for body prose: `hyalo summary`, `hyalo find`, `hyalo read <path>`,
@@ -38,15 +49,18 @@ PRs to that repository.
   checks; `just web-test-full DIR` the web e2e). After review fixes, only the
   affected tests; see `kb/docs/test-policy.md`.
 - No `.unwrap()`/`.expect()` outside tests; `anyhow::Context` with `?`.
-- Test policy in `kb/docs/test-policy.md`: instruction unit tests, one e2e
-  binary gated by `SATURNUS_ROM_DIR`, differential script against saturnng.
+- Test policy in `kb/docs/test-policy.md`: instruction unit tests, ROM-gated
+  integration tests in several crates that skip unless `SATURNUS_ROM_DIR` is
+  set (`just rom-tests DIR` runs them all), differential script against
+  saturnng.
 
 # satx
-The transfer tool (Kermit and XModem to real calculators):
-`crates/satx-core` (library), `crates/satx-cli` (the `satx` binary), and
-the sans-IO protocol crates `crates/kermit-proto` and `crates/xmodem-proto`,
-which must build for `wasm32`. Its kb is `kb/satx/`; its backlog items are
-`kb/backlog/satx-*`.
+The transfer tool (Kermit and XModem to real calculators, Filer to the
+HP 100LX/200LX): `crates/satx-core` (library), `crates/satx-cli` (the `satx`
+binary), and the sans-IO protocol crates `crates/kermit-proto`,
+`crates/xmodem-proto` and `crates/filer-proto`, which must build for
+`wasm32`. Its kb is `kb/satx/` (early decisions in `kb/satx/decision-log.md`);
+its backlog items are `kb/backlog/satx-*`.
 - The oracle is saturnng in Docker (`tools/saturnng-oracle/`, the black box
   `kb/docs/clean-room-rule.md` allows) with the serial port on TCP. Ports
   4848-4852 belong to its containers (`just satx-oracle-up`); our own
@@ -70,8 +84,9 @@ issue file in that folder's format.
 
 # PR discipline
 One iteration = one branch (`iter-N/short-description`) = one PR. Self-review
-the diff. Commit messages end with
-`Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>` (or the model that
-wrote it). Never commit ROMs, state files or secrets. Every commit's author
+the diff. Commit messages end with a
+`Co-Authored-By: <model> <noreply@anthropic.com>` line that names the model
+that wrote the commit, an agent's own model for an agent's commit. Never
+commit ROMs, state files or secrets. Every commit's author
 email is james@ractive.ch (CI's `commit-email` job; only dependabot is
 exempt): check `git config user.email` in a new worktree.
