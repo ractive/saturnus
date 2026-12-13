@@ -67,9 +67,32 @@
   "Saturnus includes no ROM. The ROMs are HP's software. hpcalc.org hosts them with HP's permission for use with emulators; Saturnus does not host or pass them on.",
   "In the browser, the app links each model to its download on hpcalc.org: download it, unzip it and drop the file into the app. The desktop app downloads a model's ROM from hpcalc.org after asking, and so does \"saturnus rom fetch\"; both check each file's size and SHA-256.",
   "In the browser, the ROM you choose stays in this browser. \"Remove ROMs…\" deletes it, together with the saved 49G state, which contains the 49G's ROM. The desktop app remembers where the ROM file is and reads it from there.",
-  "HP never published the 42S, 27S, 17BII, 17B and 28S ROMs; they run from a copy read out of your own calculator, with an HP 48 as the infrared receiver; Christoph Gießelink's Emu42 page (hp.giesselink.com/emu42.htm) points to the tools and the steps. The 19BII's ROM was never published either and cannot be read out of the calculator, so there is no download for it."
+  "HP never published the 42S, 27S, 17BII, 17B and 28S ROMs; they run from a copy read out of your own calculator, with an HP 48 as the infrared receiver; Christoph Gießelink's Emu42 page (hp.giesselink.com/emu42.htm) points to the tools and the steps. A 17BII's ROM can also be filmed off its display with a phone, without an HP 48: pioneer-romdump (github.com/z5h/pioneer-romdump), which has worked on its author's 17BII. The 19BII's ROM was never published either and cannot be read out of the calculator, so there is no download for it."
  ],
  "sources": [
+  {
+   "page": "sources/hp200lx-faq",
+   "title": "200LX Frequently Asked Questions (Retro Isle copy)",
+   "authors": [
+    "comp.sys.palmtops contributors"
+   ],
+   "year": 2026,
+   "url": "https://mail.retroisle.com/others/hp95lx/Articles/hp200lx_faq.php",
+   "archived": false,
+   "status": "skimmed",
+   "tags": [
+    "faq",
+    "serial",
+    "connectivity"
+   ],
+   "usedFor": [
+    {
+     "page": "hardware/hp100lx-200lx",
+     "title": "HP 100LX / HP 200LX palmtops: serial port, IR, cables, Filer server mode",
+     "kind": "hardware"
+    }
+   ]
+  },
   {
    "page": "sources/hpj-38g",
    "title": "Beers et al., A Graphing Calculator for Mathematics and Science Classes (HP Journal, June 1996)",
@@ -100,6 +123,35 @@
      "page": "questions/hp38g-release-date",
      "title": "HP 38G release date: April or September 1995?",
      "kind": "open question"
+    }
+   ]
+  },
+  {
+   "page": "sources/pioneer-romdump",
+   "title": "Bolusmjak, pioneer-romdump: a Pioneer ROM filmed off the display",
+   "authors": [
+    "Mark Bolusmjak"
+   ],
+   "year": 2026,
+   "url": "https://github.com/z5h/pioneer-romdump",
+   "archived": false,
+   "status": "skimmed",
+   "tags": [
+    "pioneer",
+    "rom",
+    "lewis",
+    "lcd"
+   ],
+   "usedFor": [
+    {
+     "page": "hardware/hp17bii",
+     "title": "HP 17BII and HP 17B",
+     "kind": "hardware"
+    },
+    {
+     "page": "hardware/saturn-models",
+     "title": "Saturn-based models: the whole family",
+     "kind": "hardware"
     }
    ]
   },
@@ -135,6 +187,34 @@
     {
      "page": "questions/hp48sx-rom-extent",
      "title": "Where does the 48SX ROM end in the address map?",
+     "kind": "open question"
+    }
+   ]
+  },
+  {
+   "page": "sources/palmtops-faq",
+   "title": "Cochran, comp.sys.palmtops HP100LX FAQ (1996-01-01)",
+   "authors": [
+    "Richard Cochran"
+   ],
+   "year": 1996,
+   "url": "https://ftp.lip6.fr/pub/doc/faqs/hp/palmtops-faq",
+   "archived": false,
+   "status": "digested",
+   "tags": [
+    "faq",
+    "serial",
+    "connectivity"
+   ],
+   "usedFor": [
+    {
+     "page": "hardware/hp100lx-200lx",
+     "title": "HP 100LX / HP 200LX palmtops: serial port, IR, cables, Filer server mode",
+     "kind": "hardware"
+    },
+    {
+     "page": "questions/hplx-serial-speed",
+     "title": "HP 100LX/200LX: what is the highest reliable serial speed, 19200 or up to 115200?",
      "kind": "open question"
     }
    ]
@@ -991,6 +1071,11 @@
      "kind": "hardware"
     },
     {
+     "page": "hardware/hp42s-keyboard",
+     "title": "HP 42S keyboard: functions not printed on the keys, and the EXIT-key combinations",
+     "kind": "hardware"
+    },
+    {
      "page": "hardware/lewis",
      "title": "Lewis (1LR2)",
      "kind": "hardware"
@@ -1029,6 +1114,48 @@
      "page": "questions/pioneer-annunciator-mapping",
      "title": "Which Lewis annunciator positions carry the 17B, 17BII and 27S symbols?",
      "kind": "open question"
+    }
+   ]
+  },
+  {
+   "page": "sources/lxtools",
+   "title": "Garzotto et al., LX Tools README and lxbackup(1)",
+   "authors": [
+    "Andreas Garzotto",
+    "Paul Bernard",
+    "Peter Watkins",
+    "Gerhard Gonter",
+    "Edward A. Falk"
+   ],
+   "year": 2000,
+   "url": "https://github.com/gonter/lxtools-ng",
+   "archived": false,
+   "status": "digested",
+   "tags": [
+    "filer",
+    "protocol",
+    "serial"
+   ],
+   "usedFor": [
+    {
+     "page": "hardware/hp100lx-200lx",
+     "title": "HP 100LX / HP 200LX palmtops: serial port, IR, cables, Filer server mode",
+     "kind": "hardware"
+    },
+    {
+     "page": "questions/filer-protocol-open-points",
+     "title": "Filer protocol: status byte or direction byte, error replies, CRC details",
+     "kind": "open question"
+    },
+    {
+     "page": "questions/hplx-serial-speed",
+     "title": "HP 100LX/200LX: what is the highest reliable serial speed, 19200 or up to 115200?",
+     "kind": "open question"
+    },
+    {
+     "page": "protocols/filer-hplx",
+     "title": "The HP 100LX/200LX Filer protocol (remote Filer, server mode)",
+     "kind": "protocol"
     }
    ]
   },
@@ -1431,6 +1558,11 @@
      "kind": "hardware"
     },
     {
+     "page": "hardware/hp42s-keyboard",
+     "title": "HP 42S keyboard: functions not printed on the keys, and the EXIT-key combinations",
+     "kind": "hardware"
+    },
+    {
      "page": "hardware/lewis",
      "title": "Lewis (1LR2)",
      "kind": "hardware"
@@ -1442,7 +1574,7 @@
     },
     {
      "page": "questions/hp42s-rom-crc",
-     "title": "Does @ractive's 42S ROM image pass the ROM's own CRC test?",
+     "title": "Does a 42S ROM image pass the ROM's own CRC test?",
      "kind": "open question"
     },
     {
@@ -1539,6 +1671,34 @@
    ]
   },
   {
+   "page": "sources/holyjoe-cable-table",
+   "title": "Horn, The HP Cable Table",
+   "authors": [
+    "Joseph K. Horn"
+   ],
+   "year": 2026,
+   "url": "https://holyjoe.net/hp/cable.htm",
+   "archived": false,
+   "status": "digested",
+   "tags": [
+    "serial",
+    "pinout",
+    "connectivity"
+   ],
+   "usedFor": [
+    {
+     "page": "hardware/hp100lx-200lx",
+     "title": "HP 100LX / HP 200LX palmtops: serial port, IR, cables, Filer server mode",
+     "kind": "hardware"
+    },
+    {
+     "page": "hardware/hp49g",
+     "title": "HP 49G",
+     "kind": "hardware"
+    }
+   ]
+  },
+  {
    "page": "sources/hosoda-hp42s",
    "title": "Hosoda, HP-42S memory upgrade and overclock",
    "authors": [
@@ -1560,13 +1720,18 @@
      "kind": "hardware"
     },
     {
+     "page": "hardware/hp42s-keyboard",
+     "title": "HP 42S keyboard: functions not printed on the keys, and the EXIT-key combinations",
+     "kind": "hardware"
+    },
+    {
      "page": "hardware/lewis",
      "title": "Lewis (1LR2)",
      "kind": "hardware"
     },
     {
      "page": "questions/hp42s-rom-crc",
-     "title": "Does @ractive's 42S ROM image pass the ROM's own CRC test?",
+     "title": "Does a 42S ROM image pass the ROM's own CRC test?",
      "kind": "open question"
     },
     {
@@ -1600,6 +1765,11 @@
     {
      "page": "hardware/hp27s",
      "title": "HP 27S",
+     "kind": "hardware"
+    },
+    {
+     "page": "hardware/hp27s-17b-17bii-keyboard",
+     "title": "HP 27S, 17B and 17BII keyboards: functions not printed on the keys, and the CLR-key combinations",
      "kind": "hardware"
     },
     {
@@ -1649,6 +1819,11 @@
      "kind": "hardware"
     },
     {
+     "page": "hardware/hp19bii-keyboard",
+     "title": "HP 19BII keyboard: functions not printed on the keys, and the ON-key combinations",
+     "kind": "hardware"
+    },
+    {
      "page": "hardware/clocks",
      "title": "Which models have a clock, and how each is set",
      "kind": "hardware"
@@ -1676,6 +1851,11 @@
     {
      "page": "hardware/hp38g",
      "title": "HP 38G",
+     "kind": "hardware"
+    },
+    {
+     "page": "hardware/hp38g-39g-keyboard",
+     "title": "HP 38G, 39G and 40G keyboards: functions not printed on the keys, and the ON-key combinations",
      "kind": "hardware"
     },
     {
@@ -1716,6 +1896,11 @@
     "aplets"
    ],
    "usedFor": [
+    {
+     "page": "hardware/hp38g-39g-keyboard",
+     "title": "HP 38G, 39G and 40G keyboards: functions not printed on the keys, and the ON-key combinations",
+     "kind": "hardware"
+    },
     {
      "page": "hardware/hp39g-40g",
      "title": "HP 39G / HP 40G",
@@ -1771,8 +1956,23 @@
      "kind": "hardware"
     },
     {
+     "page": "hardware/hp38g-39g-keyboard",
+     "title": "HP 38G, 39G and 40G keyboards: functions not printed on the keys, and the ON-key combinations",
+     "kind": "hardware"
+    },
+    {
      "page": "hardware/hp48gx",
      "title": "HP 48G / 48GX",
+     "kind": "hardware"
+    },
+    {
+     "page": "hardware/hp48gx-keyboard",
+     "title": "HP 48G/GX keyboard: functions not printed on the keys, and the ON-key combinations",
+     "kind": "hardware"
+    },
+    {
+     "page": "hardware/hp48sx-keyboard",
+     "title": "HP 48S/SX keyboard: functions not printed on the keys, and the ON-key combinations",
      "kind": "hardware"
     },
     {
@@ -1994,6 +2194,11 @@
    ],
    "usedFor": [
     {
+     "page": "hardware/hp48gx-keyboard",
+     "title": "HP 48G/GX keyboard: functions not printed on the keys, and the ON-key combinations",
+     "kind": "hardware"
+    },
+    {
      "page": "hardware/keyboard",
      "title": "Keyboard matrix",
      "kind": "hardware"
@@ -2006,6 +2211,11 @@
     {
      "page": "hardware/system-flag-fields",
      "title": "System flags: multi-flag fields as shown",
+     "kind": "hardware"
+    },
+    {
+     "page": "hardware/ui-state",
+     "title": "What has the keyboard: the stack, a form, a box, the graphics screen, a halted program (48SX, 48GX, 49G)",
      "kind": "hardware"
     },
     {
@@ -2051,6 +2261,11 @@
    ],
    "usedFor": [
     {
+     "page": "hardware/hp48sx-keyboard",
+     "title": "HP 48S/SX keyboard: functions not printed on the keys, and the ON-key combinations",
+     "kind": "hardware"
+    },
+    {
      "page": "hardware/keyboard",
      "title": "Keyboard matrix",
      "kind": "hardware"
@@ -2068,6 +2283,11 @@
     {
      "page": "hardware/command-line",
      "title": "The command line (edit line) in RAM, its keys and typing speed (48SX, 48GX, 49G)",
+     "kind": "hardware"
+    },
+    {
+     "page": "hardware/ui-state",
+     "title": "What has the keyboard: the stack, a form, a box, the graphics screen, a halted program (48SX, 48GX, 49G)",
      "kind": "hardware"
     },
     {
@@ -2125,6 +2345,11 @@
    ],
    "usedFor": [
     {
+     "page": "hardware/hp49g-keyboard",
+     "title": "HP 49G keyboard: held shifts, functions not printed on the keys, and the ON-key combinations",
+     "kind": "hardware"
+    },
+    {
      "page": "questions/custom-rom-for-saturn-calculators",
      "title": "Custom ROMs and replacement systems for the Saturn calculators",
      "kind": "open question"
@@ -2175,6 +2400,11 @@
     "transfer"
    ],
    "usedFor": [
+    {
+     "page": "hardware/hp49g-keyboard",
+     "title": "HP 49G keyboard: held shifts, functions not printed on the keys, and the ON-key combinations",
+     "kind": "hardware"
+    },
     {
      "page": "hardware/keyboard",
      "title": "Keyboard matrix",
@@ -2346,6 +2576,11 @@
      "kind": "hardware"
     },
     {
+     "page": "hardware/hp48gx-keyboard",
+     "title": "HP 48G/GX keyboard: functions not printed on the keys, and the ON-key combinations",
+     "kind": "hardware"
+    },
+    {
      "page": "hardware/lewis",
      "title": "Lewis (1LR2)",
      "kind": "hardware"
@@ -2362,7 +2597,7 @@
     },
     {
      "page": "questions/hp42s-rom-crc",
-     "title": "Does @ractive's 42S ROM image pass the ROM's own CRC test?",
+     "title": "Does a 42S ROM image pass the ROM's own CRC test?",
      "kind": "open question"
     }
    ]
@@ -2413,6 +2648,45 @@
    ]
   },
   {
+   "page": "sources/hplx-connectivity-pack",
+   "title": "HP, Connectivity Pack for the HP 100LX: the PC programs (static analysis)",
+   "authors": [
+    "Hewlett-Packard"
+   ],
+   "year": 1994,
+   "url": null,
+   "archived": false,
+   "status": "digested",
+   "tags": [
+    "filer",
+    "protocol",
+    "serial",
+    "connectivity"
+   ],
+   "usedFor": [
+    {
+     "page": "hardware/hp100lx-200lx",
+     "title": "HP 100LX / HP 200LX palmtops: serial port, IR, cables, Filer server mode",
+     "kind": "hardware"
+    },
+    {
+     "page": "questions/filer-protocol-open-points",
+     "title": "Filer protocol: status byte or direction byte, error replies, CRC details",
+     "kind": "open question"
+    },
+    {
+     "page": "questions/hplx-serial-speed",
+     "title": "HP 100LX/200LX: what is the highest reliable serial speed, 19200 or up to 115200?",
+     "kind": "open question"
+    },
+    {
+     "page": "protocols/filer-hplx",
+     "title": "The HP 100LX/200LX Filer protocol (remote Filer, server mode)",
+     "kind": "protocol"
+    }
+   ]
+  },
+  {
    "page": "sources/hp17b-om",
    "title": "HP-17B Owner's Manual",
    "authors": [
@@ -2436,6 +2710,11 @@
     {
      "page": "hardware/hp27s",
      "title": "HP 27S",
+     "kind": "hardware"
+    },
+    {
+     "page": "hardware/hp27s-17b-17bii-keyboard",
+     "title": "HP 27S, 17B and 17BII keyboards: functions not printed on the keys, and the CLR-key combinations",
      "kind": "hardware"
     },
     {
@@ -2474,6 +2753,11 @@
     {
      "page": "hardware/hp27s",
      "title": "HP 27S",
+     "kind": "hardware"
+    },
+    {
+     "page": "hardware/hp27s-17b-17bii-keyboard",
+     "title": "HP 27S, 17B and 17BII keyboards: functions not printed on the keys, and the CLR-key combinations",
      "kind": "hardware"
     },
     {
@@ -2519,6 +2803,11 @@
     {
      "page": "hardware/hp28s",
      "title": "HP 28S",
+     "kind": "hardware"
+    },
+    {
+     "page": "hardware/hp28s-keyboard",
+     "title": "HP 28S keyboard: functions not printed on the keys, and the ON-key combinations",
      "kind": "hardware"
     }
    ]
@@ -2573,6 +2862,16 @@
      "page": "hardware/hp42s",
      "title": "HP 42S",
      "kind": "hardware"
+    },
+    {
+     "page": "hardware/hp42s-keyboard",
+     "title": "HP 42S keyboard: functions not printed on the keys, and the EXIT-key combinations",
+     "kind": "hardware"
+    },
+    {
+     "page": "questions/hp42s-memory-clear-chord",
+     "title": "Which chord clears the 42S memory, EXIT + 1/x or EXIT + Σ+ + XEQ?",
+     "kind": "open question"
     }
    ]
   },
@@ -2689,6 +2988,39 @@
      "page": "questions/hp49g-flash-write",
      "title": "How is the HP49G flash programmed?",
      "kind": "open question"
+    }
+   ]
+  },
+  {
+   "page": "sources/bsd-filer",
+   "title": "Ishijima, BSD Filer and LXFS4D readmes (Filer server emulators)",
+   "authors": [
+    "Dai Ishijima"
+   ],
+   "year": 1997,
+   "url": "http://vvvvvv.wheel.gr.jp/~dai/software/lx-filer.html",
+   "archived": false,
+   "status": "digested",
+   "tags": [
+    "filer",
+    "server",
+    "emulator"
+   ],
+   "usedFor": [
+    {
+     "page": "hardware/hp100lx-200lx",
+     "title": "HP 100LX / HP 200LX palmtops: serial port, IR, cables, Filer server mode",
+     "kind": "hardware"
+    },
+    {
+     "page": "questions/hplx-serial-speed",
+     "title": "HP 100LX/200LX: what is the highest reliable serial speed, 19200 or up to 115200?",
+     "kind": "open question"
+    },
+    {
+     "page": "protocols/filer-hplx",
+     "title": "The HP 100LX/200LX Filer protocol (remote Filer, server mode)",
+     "kind": "protocol"
     }
    ]
   },
@@ -3038,6 +3370,11 @@
      "page": "hardware/command-line",
      "title": "The command line (edit line) in RAM, its keys and typing speed (48SX, 48GX, 49G)",
      "kind": "hardware"
+    },
+    {
+     "page": "hardware/ui-state",
+     "title": "What has the keyboard: the stack, a form, a box, the graphics screen, a halted program (48SX, 48GX, 49G)",
+     "kind": "hardware"
     }
    ]
   },
@@ -3067,6 +3404,11 @@
      "kind": "hardware"
     },
     {
+     "page": "hardware/ui-state",
+     "title": "What has the keyboard: the stack, a form, a box, the graphics screen, a halted program (48SX, 48GX, 49G)",
+     "kind": "hardware"
+    },
+    {
      "page": "protocols/hp-object-format",
      "title": "HP object and transfer file formats (binary HPHP48-x, ASCII %%HP)",
      "kind": "protocol"
@@ -3074,6 +3416,71 @@
     {
      "page": "protocols/rpl-libraries",
      "title": "RPL libraries in ROM: headers, hash and link tables, command names (48SX, 48GX, 49G)",
+     "kind": "protocol"
+    }
+   ]
+  },
+  {
+   "page": "sources/sebastian-selftests",
+   "title": "Sebastian, HP calculator self-tests",
+   "authors": [
+    "Mike Sebastian"
+   ],
+   "year": 2007,
+   "url": "https://rskey.org/~mwsebastian/selftest/hp_test.htm",
+   "archived": false,
+   "status": "skimmed",
+   "tags": [
+    "self-test",
+    "keyboard"
+   ],
+   "usedFor": [
+    {
+     "page": "hardware/hp19bii-keyboard",
+     "title": "HP 19BII keyboard: functions not printed on the keys, and the ON-key combinations",
+     "kind": "hardware"
+    },
+    {
+     "page": "hardware/hp27s-17b-17bii-keyboard",
+     "title": "HP 27S, 17B and 17BII keyboards: functions not printed on the keys, and the CLR-key combinations",
+     "kind": "hardware"
+    },
+    {
+     "page": "hardware/hp28s-keyboard",
+     "title": "HP 28S keyboard: functions not printed on the keys, and the ON-key combinations",
+     "kind": "hardware"
+    },
+    {
+     "page": "hardware/hp38g-39g-keyboard",
+     "title": "HP 38G, 39G and 40G keyboards: functions not printed on the keys, and the ON-key combinations",
+     "kind": "hardware"
+    }
+   ]
+  },
+  {
+   "page": "sources/j200lx-filer",
+   "title": "Serra, HP200LX Filer protocol (j200lx project)",
+   "authors": [
+    "Rodrigo Serra"
+   ],
+   "year": 2002,
+   "url": "https://j200lx.sourceforge.net/Filer.html",
+   "archived": false,
+   "status": "digested",
+   "tags": [
+    "filer",
+    "protocol",
+    "serial"
+   ],
+   "usedFor": [
+    {
+     "page": "questions/filer-protocol-open-points",
+     "title": "Filer protocol: status byte or direction byte, error replies, CRC details",
+     "kind": "open question"
+    },
+    {
+     "page": "protocols/filer-hplx",
+     "title": "The HP 100LX/200LX Filer protocol (remote Filer, server mode)",
      "kind": "protocol"
     }
    ]
@@ -3358,6 +3765,40 @@
    ]
   },
   {
+   "page": "sources/palmtop-paper",
+   "title": "The HP Palmtop Paper: articles on the serial port, IR, Filer and Kermit",
+   "authors": [
+    "The HP Palmtop Paper (authors named per article)"
+   ],
+   "year": 2026,
+   "url": "https://www.shot.org/mirrors/hplx/www.palmtoppaper.com/",
+   "archived": false,
+   "status": "digested",
+   "tags": [
+    "serial",
+    "ir",
+    "connectivity",
+    "kermit"
+   ],
+   "usedFor": [
+    {
+     "page": "hardware/hp100lx-200lx",
+     "title": "HP 100LX / HP 200LX palmtops: serial port, IR, cables, Filer server mode",
+     "kind": "hardware"
+    },
+    {
+     "page": "questions/hplx-serial-speed",
+     "title": "HP 100LX/200LX: what is the highest reliable serial speed, 19200 or up to 115200?",
+     "kind": "open question"
+    },
+    {
+     "page": "protocols/filer-hplx",
+     "title": "The HP 100LX/200LX Filer protocol (remote Filer, server mode)",
+     "kind": "protocol"
+    }
+   ]
+  },
+  {
    "page": "sources/hp48-kermit-hints",
    "title": "The Kermit Project, HP-48 Kermit Hints and Tips",
    "authors": [
@@ -3559,6 +4000,40 @@
      "page": "hardware/saturn-models",
      "title": "Saturn-based models: the whole family",
      "kind": "hardware"
+    }
+   ]
+  },
+  {
+   "page": "sources/wfx-hplx",
+   "title": "Zampach, WFX-HPLX 1.2: Filer protocol text, recorded session, instructions",
+   "authors": [
+    "Pavel Zampach",
+    "Rodrigo Serra"
+   ],
+   "year": 2005,
+   "url": "http://web.archive.org/web/2010id_/http://mizj.com/wfx_hplx.zip",
+   "archived": false,
+   "status": "digested",
+   "tags": [
+    "filer",
+    "protocol",
+    "serial"
+   ],
+   "usedFor": [
+    {
+     "page": "hardware/hp100lx-200lx",
+     "title": "HP 100LX / HP 200LX palmtops: serial port, IR, cables, Filer server mode",
+     "kind": "hardware"
+    },
+    {
+     "page": "questions/filer-protocol-open-points",
+     "title": "Filer protocol: status byte or direction byte, error replies, CRC details",
+     "kind": "open question"
+    },
+    {
+     "page": "protocols/filer-hplx",
+     "title": "The HP 100LX/200LX Filer protocol (remote Filer, server mode)",
+     "kind": "protocol"
     }
    ]
   }

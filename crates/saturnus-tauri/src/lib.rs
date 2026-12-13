@@ -640,8 +640,9 @@ fn rom_work(
                 format!(
                     "HP never published the {} ROM, so there is no download; read the ROM out \
                      of your own calculator, then choose the file (hp.giesselink.com/emu42.htm \
-                     explains how)",
-                    model.name().to_uppercase()
+                     explains how){}",
+                    model.name().to_uppercase(),
+                    romid::readout_note(model)
                 )
             })?;
             if !confirm_download(app, model, known) {

@@ -101,7 +101,7 @@ The [command reference](commands.md#17bii) lists the 17BII's 260 functions with 
 
 ### Where do I get the HP 17BII's ROM?
 
-HP never published the 17BII's ROM, so there is no download, and Saturnus does not include it. You can read the ROM out of your own 17BII, with an HP 48 as the infrared receiver: [Christoph Gießelink's Emu42 page](https://hp.giesselink.com/emu42.htm) points to the tools and the steps. Then choose the file in the app. Saturnus was tested with the international ROM, main revision B.
+HP never published the 17BII's ROM, so there is no download, and Saturnus does not include it. You can read the ROM out of your own 17BII in two ways. With an HP 48 as the infrared receiver: [Christoph Gießelink's Emu42 page](https://hp.giesselink.com/emu42.htm) points to the tools and the steps. Or with a phone camera alone: with [Mark Bolusmjak's pioneer-romdump](https://github.com/z5h/pioneer-romdump) the 17BII draws its ROM on its display, you film it, and scripts turn the video into the ROM file. So far that has worked on its author's English 17BII. Either way, expect to lose the calculator's memory. Then choose the file in the app. Saturnus was tested with the international ROM, main revision B.
 
 ### Can I use the HP 17BII online, in my browser?
 
@@ -134,3 +134,4 @@ It runs the 17BII's own ROM, and the ROM checks of the calculator's self-test pa
 - [Wikipedia: HP-28 series](https://en.wikipedia.org/wiki/HP-28_series): Lewis as a custom chip with an improved Saturn core.
 - [Wikipedia: HP-27S](https://en.wikipedia.org/wiki/HP-27S): the keyboard of the Pioneer series.
 - [Christoph Gießelink, Emu42](https://hp.giesselink.com/emu42.htm): the tools and the steps for reading the ROM out of the calculator.
+- [Mark Bolusmjak, pioneer-romdump](https://github.com/z5h/pioneer-romdump): reading the 17BII's ROM out with a phone camera, and the calculator it was tried on.

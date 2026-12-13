@@ -7,6 +7,11 @@ the desktop app and the web page share one version.
 
 ## Unreleased
 
+- **A second way to get a 17BII's ROM.** The 17BII's page, its "No ROM"
+  note in the app, the About dialog and `saturnus rom fetch --model 17bii`
+  name [pioneer-romdump](https://github.com/z5h/pioneer-romdump): the
+  calculator draws its ROM on its display and a phone films it, with no
+  HP 48. It has worked on its author's English 17BII so far.
 - tab-mcp client 0.22.0. Nothing changes for you: the web page does not use
   the removed `BrowserExtension.version` and shows nothing of the tab-mcp
   browser extension's state.

@@ -246,7 +246,9 @@ def main():
             "HP never published the 42S, 27S, 17BII, 17B and 28S ROMs; they run from a copy "
             "read out of your own calculator, with an HP 48 as the infrared receiver; Christoph "
             "Gießelink's Emu42 page (hp.giesselink.com/emu42.htm) points to the tools and the "
-            "steps. The 19BII's ROM was never published either and "
+            "steps. A 17BII's ROM can also be filmed off its display with a phone, without "
+            "an HP 48: pioneer-romdump (github.com/z5h/pioneer-romdump), which has worked on "
+            "its author's 17BII. The 19BII's ROM was never published either and "
             "cannot be read out of the calculator, so there is no download for it.",
         ],
         "sources": sources,

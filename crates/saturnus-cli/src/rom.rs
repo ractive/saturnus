@@ -34,8 +34,9 @@ pub fn fetch(model: Model, dir: &Path, yes: bool) -> Result<PathBuf> {
         bail!(
             "there is no download for the {}: HP never published its ROM. Read the ROM \
              out of your own calculator (hp.giesselink.com/emu42.htm explains how) and \
-             pass the file with --rom",
-            model.name().to_uppercase()
+             pass the file with --rom{}",
+            model.name().to_uppercase(),
+            romid::readout_note(model)
         );
     };
     let wanted = Wanted::from(known);
@@ -96,6 +97,8 @@ mod tests {
         for m in [Model::Hp27s, Model::Hp17bii, Model::Hp17b, Model::Hp28s] {
             let e = fetch(m, Path::new("unused"), true).unwrap_err().to_string();
             assert!(e.contains("your own calculator"), "{e}");
+            // The camera way is the 17BII's only.
+            assert_eq!(e.contains("pioneer-romdump"), m == Model::Hp17bii, "{e}");
         }
         let e = fetch(Model::Hp19bii, Path::new("unused"), true)
             .unwrap_err()

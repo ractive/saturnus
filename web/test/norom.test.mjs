@@ -27,6 +27,8 @@ test("the empty state: none asked for, not running, or no ROM; the 42S needs a d
   assert.doesNotMatch(noRomText("19bii", "HP 19BII"), /own calculator/);
   for (const m of ["27s", "17bii", "17b", "28s"]) {
     assert.match(noRomText(m, m), /HP never published it: read the ROM out of your own calculator/);
+    assert.match(noRomText(m, m), /hp\.giesselink\.com\/emu42\.htm/);
+    assert.equal(/pioneer-romdump/.test(noRomText(m, m)), m === "17bii", "the camera way is the 17BII's");
   }
 });
 

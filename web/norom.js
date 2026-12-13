@@ -23,6 +23,10 @@ export const NO_CALCULATOR = "No calculator is running.";
 
 /** The empty state's text for `title` (the model's title) and `model`, a model with no ROM. */
 export function noRomText(model, title) {
+  if (model === "17bii") {
+    // A second way, tried on one English 17BII (wiki: sources/pioneer-romdump).
+    return `No ROM for the ${title}. HP never published it: read the ROM out of your own calculator, then choose the file. The Emu42 page (hp.giesselink.com/emu42.htm) explains how with an HP 48; pioneer-romdump (github.com/z5h/pioneer-romdump) does it with a phone camera.`;
+  }
   if (DUMP_ONLY.includes(model)) {
     return `No ROM for the ${title}. HP never published it: read the ROM out of your own calculator, then choose the file. The Emu42 page (hp.giesselink.com/emu42.htm) explains how.`;
   }

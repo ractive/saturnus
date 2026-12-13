@@ -126,6 +126,20 @@ pub fn download(model: Model) -> Option<&'static KnownRom> {
     KNOWN.iter().find(|k| k.models.contains(&model))
 }
 
+/// A second way to read `model`'s ROM out of the calculator, as a sentence
+/// that follows a "no download" message (it starts with ". "), or "": a
+/// 17BII draws its ROM on its display for a phone to film, reported for
+/// one English 17BII (wiki: sources/pioneer-romdump).
+pub fn readout_note(model: Model) -> &'static str {
+    match model {
+        Model::Hp17bii => {
+            ". A 17BII's ROM can also be filmed off its display with a phone, without an \
+             HP 48: github.com/z5h/pioneer-romdump"
+        }
+        _ => "",
+    }
+}
+
 /// [`download`] as JSON for the pages: `{file, size, url, page, revision}`,
 /// or `null`.
 pub fn download_json(model: Model) -> Value {
