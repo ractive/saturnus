@@ -5222,3 +5222,13 @@ saturnus".
   tauri-plugin-dialog 2.9 1.94); it is not published. The published
   crates stay on the workspace's 1.88, which CI's `msrv` job checks; the
   shared lockfile keeps the patch releases that need newer Rust back.
+
+## 2026-12-19 (release-workflows v0.8.3: Windows runners without unzip)
+
+- **release-workflows v0.8.3** (from v0.5.1): the Windows runner image
+  lost `unzip`, and its install-action v2.90.3 failed to install
+  cargo-cyclonedx in all four Windows builds of 0.13.0's dry run (run
+  50503242213, also after a re-run). v0.8.3 pins install-action v2.91.5,
+  which falls back to `7z`, and its `setup` action does the same. The
+  versions between (0.6–0.8.2) only add workflows; no caller input
+  changed.
