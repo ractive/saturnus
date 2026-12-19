@@ -56,4 +56,6 @@ Each page tells the model's history, what makes it special and how Saturnus runs
 
 [How Saturnus is built](how-it-is-built.md), for developers: the Rust core that also runs as WebAssembly, the browser app, the Tauri desktop app, the command-line tools, the clean-room method and the tests.
 
+[Privacy](privacy.md): Saturnus collects no personal data.
+
 Every page is also available as Markdown: `/saturnus/docs/48gx/` as `/saturnus/docs/48gx.md`. [llms.txt](../llms.txt) lists them.
