@@ -5207,3 +5207,18 @@ saturnus".
   mirror chunk, 16.7 and 4.2 KB, in). The first WebMCP call loads the
   client's connection chunk (52.4 KB, 16.8 KB gzipped), as a relay
   connect does.
+
+## 2026-12-19 (Tauri 2.13: glib advisory gone, saturnus-tauri on Rust 1.94)
+
+- **Tauri 2.13.1** (tauri-build 2.8.1, tauri-plugin-dialog 2.9.0, wry
+  0.58, tao 0.38; the pinned tauri-cli of `desktop.yml` 2.13.1 with it)
+  from 2.12: it moves the Linux stack from gtk-rs 0.18 to
+  0.19 (glib 0.22, webkit2gtk-rs 3), which closes Dependabot alert 1
+  (glib `VariantStrIter` unsoundness, fixed in glib 0.20) and drops the
+  last advisory ignore in `deny.toml` (RUSTSEC-2024-0370, proc-macro-error
+  via gtk 0.18). The system libraries stay gtk+-3.0 and webkit2gtk-4.1,
+  so the Linux packages and CI's apt list are unchanged.
+- **`saturnus-tauri`'s rust-version is 1.94** (Tauri 2.13 needs 1.92,
+  tauri-plugin-dialog 2.9 1.94); it is not published. The published
+  crates stay on the workspace's 1.88, which CI's `msrv` job checks; the
+  shared lockfile keeps the patch releases that need newer Rust back.

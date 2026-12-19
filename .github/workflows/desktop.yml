@@ -36,7 +36,7 @@ permissions:
 
 env:
   CARGO_TERM_COLOR: always
-  TAURI_CLI_VERSION: 2.12.4
+  TAURI_CLI_VERSION: 2.13.1
 
 jobs:
   # With a release tag: the tag must be a published (not draft) release
