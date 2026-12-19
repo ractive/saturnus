@@ -10,7 +10,7 @@ tags:
 # Releasing
 
 `.github/workflows/release.yml` calls the shared pipeline
-`ractive/release-workflows/.github/workflows/release.yml@v0.5.1` twice, once
+`ractive/release-workflows/.github/workflows/release.yml@v0.8.3` twice, once
 per command-line tool, because the shared pipeline packages one binary per
 archive. One tag releases both:
 
@@ -191,7 +191,11 @@ non-blocking. Releases made before that are pushed by hand
 (`cloudsmith push deb ractive/saturnus/any-distro/any-version <file>`,
 and `push rpm` likewise).
 
-`release-workflows` is at v0.5.0: v0.5.0 attests the .deb/.rpm packages,
+`release-workflows` is at v0.8.3: v0.8.3 pins install-action v2.91.5,
+which falls back to `7z` where a Windows runner has no `unzip`, and
+setup-uv v10.4.0; v0.6.0 to v0.8.2 add workflows and a `setup` action
+without changing an input of `release.yml` or `publish-crates.yml`.
+v0.5.0 attests the .deb/.rpm packages,
 v0.4.0 builds them for aarch64 too (natively, so the musl swap above
 follows `TARGET`) and attests the cross-compiled archives as well;
 neither changed an input. v0.3.2 changed only the winget job (komac
@@ -717,6 +721,6 @@ ones for the bundle id, not yet checked on an installed app.
 Third-party actions are pinned to a full commit SHA with a `# vX.Y.Z`
 comment; Dependabot proposes the updates. First-party reusable workflows
 and actions are referenced by tag, not SHA: `ractive/release-workflows`
-by exact tag (`@v0.5.1`), `ractive/setup-hyalo@v1` floating on its major
+by exact tag (`@v0.8.3`), `ractive/setup-hyalo@v1` floating on its major
 tag, as in hyalo. Both repositories belong to the owner, so a tag is a
 reviewed release; Dependabot ignores them.
