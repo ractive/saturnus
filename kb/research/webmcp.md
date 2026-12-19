@@ -35,7 +35,7 @@ page test; the rest from the sources listed at the end.
 - On the published site the origin trial does it: Chrome 149 on, Edge
   150 on, a token per origin (`https://ractive.ch:443`, feature
   `WebMCP`) in a `<meta http-equiv="origin-trial">` of `web/index.html`.
-  The Chrome token expires on 2027-03-30, Edge's on 2026-12-23 (the
+  The Chrome token expires on 2027-03-30, Edge's on 2027-02-02 (the
   tokens' own `expiry`; renewal: [[backlog/webmcp-origin-trial-tokens]]).
 
 ## The API Chrome 156 has
