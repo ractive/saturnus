@@ -7,6 +7,11 @@ the desktop app and the web page share one version.
 
 ## Unreleased
 
+- **The desktop app runs on Tauri 2.13.** On Linux it moves to newer GTK
+  bindings (glib 0.22), which closes a security advisory in glib's
+  `VariantStrIter`; the system libraries it needs are unchanged.
+- **A privacy page**, [ractive.ch/saturnus/docs/privacy/](https://ractive.ch/saturnus/docs/privacy/):
+  Saturnus collects no personal data.
 - **Fixed: Reload in the "new version" notice did nothing.** When a second
   new version arrived while the notice was shown, Reload still asked the
   first one, which the browser had already discarded: the page stayed as
