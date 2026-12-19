@@ -1,6 +1,6 @@
 ---
 type: backlog
-title: Renew the WebMCP origin trial tokens (Edge by 2026-12-23)
+title: Renew the WebMCP origin trial tokens (Edge by 2027-02-02)
 date: 2026-11-08
 status: planned
 priority: high
@@ -18,7 +18,8 @@ When a token expires, that browser stops offering `document.modelContext`
 to the page and its agent no longer sees saturnus's tools; tab-mcp is not
 affected.
 
-- [ ] **Edge, by 2026-12-23** (the token's expiry, 20:52 UTC): renew it in
+- [ ] **Edge, by 2027-02-02** (the token's expiry, 18:55 UTC; last renewed
+  2026-12-19, the token now covers subdomains too): renew it in
   Edge's origin trials console
   (<https://developer.microsoft.com/en-us/microsoft-edge/origin-trials/trials/0b76fe60-b266-458e-a285-04e375c0c31a>),
   replace the Edge `<meta http-equiv="origin-trial">` in `web/index.html`
