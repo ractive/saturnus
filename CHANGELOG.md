@@ -5,7 +5,7 @@ All notable changes to Saturnus. The crates (`saturnus-core`,
 `kermit-proto`, `xmodem-proto`, `filer-proto`, `satx-core`, `satx`), the CLI archives,
 the desktop app and the web page share one version.
 
-## Unreleased
+## 0.13.0 (2026-12-19)
 
 - **The desktop app runs on Tauri 2.13.** On Linux it moves to newer GTK
   bindings (glib 0.22), which closes a security advisory in glib's
