@@ -5211,7 +5211,8 @@ saturnus".
 ## 2026-12-19 (Tauri 2.13: glib advisory gone, saturnus-tauri on Rust 1.94)
 
 - **Tauri 2.13.1** (tauri-build 2.8.1, tauri-plugin-dialog 2.9.0, wry
-  0.58, tao 0.38) from 2.12: it moves the Linux stack from gtk-rs 0.18 to
+  0.58, tao 0.38; the pinned tauri-cli of `desktop.yml` 2.13.1 with it)
+  from 2.12: it moves the Linux stack from gtk-rs 0.18 to
   0.19 (glib 0.22, webkit2gtk-rs 3), which closes Dependabot alert 1
   (glib `VariantStrIter` unsoundness, fixed in glib 0.20) and drops the
   last advisory ignore in `deny.toml` (RUSTSEC-2024-0370, proc-macro-error
