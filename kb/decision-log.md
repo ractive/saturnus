@@ -5229,6 +5229,7 @@ saturnus".
   lost `unzip`, and its install-action v2.90.3 failed to install
   cargo-cyclonedx in all four Windows builds of 0.13.0's dry run (run
   50503242213, also after a re-run). v0.8.3 pins install-action v2.91.5,
-  which falls back to `7z`, and its `setup` action does the same. The
-  versions between (0.6–0.8.2) only add workflows; no caller input
-  changed.
+  which falls back to `7z`, and setup-uv v10.4.0; its `setup` action
+  also uses `7z` when `unzip` is missing. The versions between (0.6–0.8.2)
+  add workflows and the `setup` action; no input, secret, output or
+  permission of `release.yml` or `publish-crates.yml` changed.

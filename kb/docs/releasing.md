@@ -10,7 +10,7 @@ tags:
 # Releasing
 
 `.github/workflows/release.yml` calls the shared pipeline
-`ractive/release-workflows/.github/workflows/release.yml@v0.5.1` twice, once
+`ractive/release-workflows/.github/workflows/release.yml@v0.8.3` twice, once
 per command-line tool, because the shared pipeline packages one binary per
 archive. One tag releases both:
 
@@ -191,7 +191,11 @@ non-blocking. Releases made before that are pushed by hand
 (`cloudsmith push deb ractive/saturnus/any-distro/any-version <file>`,
 and `push rpm` likewise).
 
-`release-workflows` is at v0.5.0: v0.5.0 attests the .deb/.rpm packages,
+`release-workflows` is at v0.8.3: v0.8.3 pins install-action v2.91.5,
+which falls back to `7z` where a Windows runner has no `unzip`, and
+setup-uv v10.4.0; v0.6.0 to v0.8.2 add workflows and a `setup` action
+without changing an input of `release.yml` or `publish-crates.yml`.
+v0.5.0 attests the .deb/.rpm packages,
 v0.4.0 builds them for aarch64 too (natively, so the musl swap above
 follows `TARGET`) and attests the cross-compiled archives as well;
 neither changed an input. v0.3.2 changed only the winget job (komac
