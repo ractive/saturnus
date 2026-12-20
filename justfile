@@ -87,8 +87,8 @@ wasm: web
 # vendor-tab-mcp-version X.Y.Z` pins it here with the registry's integrity
 # and takes it; then run the web tests and commit the files, vendor.json,
 # web/ai-local.js and the justfile.
-tab_mcp_client_version := "0.26.0-rc.1"
-tab_mcp_client_integrity := "sha512-8AsYh48wZMh3Fj9DHcnzqbXgoNIG6JbgdRa2ZizkZICUWH1B6ILnQMM8W5fsr16mhbXxRWLY92efX8RhoW1eHw=="
+tab_mcp_client_version := "0.26.0"
+tab_mcp_client_integrity := "sha512-UWLeCx+cSTneB+nvo/uLrZ3vJR4CnO60H5/DHU4bJyRmaui3bXgJx2hIO/lsYt8Zijfb52tN0A5VgpI5hukpkg=="
 
 vendor-tab-mcp:
     scripts/vendor-tab-mcp-client.sh --from-npm "{{tab_mcp_client_version}}" --integrity "{{tab_mcp_client_integrity}}"

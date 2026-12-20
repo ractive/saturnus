@@ -1,8 +1,8 @@
 {
   "package": "@ractive-ch/tab-mcp-client",
-  "version": "0.26.0-rc.1",
+  "version": "0.26.0",
   "license": "MIT (tab-mcp; @cfworker/json-schema, MIT, inlined)",
-  "source": {"kind": "npm", "package": "@ractive-ch/tab-mcp-client", "integrity": "sha512-8AsYh48wZMh3Fj9DHcnzqbXgoNIG6JbgdRa2ZizkZICUWH1B6ILnQMM8W5fsr16mhbXxRWLY92efX8RhoW1eHw=="},
+  "source": {"kind": "npm", "package": "@ractive-ch/tab-mcp-client", "integrity": "sha512-UWLeCx+cSTneB+nvo/uLrZ3vJR4CnO60H5/DHU4bJyRmaui3bXgJx2hIO/lsYt8Zijfb52tN0A5VgpI5hukpkg=="},
   "entry": "tab-mcp-client.min.js",
   "files": {
     "allowed.min.js": "863d3bcba075cf1dc3d5a07c711eee9a6a9add2c2b35c74f0839cd54386051ae",
@@ -13,7 +13,7 @@
     "tab-mcp-client-gdj1e1wh.min.js": "f3bc549c1dcb383e3a926dfc4e4359ee9d9165cfa213227784d37a2f4626570a",
     "tab-mcp-client-q758jr4g.min.js": "a3095ab2085c0383e94098af892039ff45555d5dad3bbc867faf751d2393e0ac",
     "tab-mcp-client-yjcmhpdf.min.js": "30452216f14b153b13cc95a9556c603e3363e803364ccd73f7e3af5e8688cd7a",
-    "tab-mcp-client.min.js": "530b0d0d194a752432eb0dcecffa22d0ee7b81f38f590e13a17b6d1056995f72",
+    "tab-mcp-client.min.js": "b76c4f286bafb64c740dbcdac8ee4b39999f2b1c55dca7feaf5ff789fbd439e9",
     "webmcp-w0pt1eyz.min.js": "371dfe452ba2548b84186820c795f339e034b1e8ba8ba1c180080a7e5a925e5c"
   }
 }
