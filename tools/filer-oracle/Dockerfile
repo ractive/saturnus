@@ -9,7 +9,7 @@
 # Then:   satx lx --port tcp://localhost:4853 ls
 
 # The base image pinned by digest, the same as tools/saturnng-oracle's.
-FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS build
+FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979 AS build
 # The author's page lists v0.3 as bsdfil03.lzh; the checksum is that of
 # the archive fetched on 2026-11-08.
 ARG BSDFILER_URL=http://vvvvvv.wheel.gr.jp/~dai/software/bsdfil03.lzh
@@ -30,7 +30,7 @@ RUN curl -fsSL "$BSDFILER_URL" -o bsdfil03.lzh \
     && gcc -std=gnu89 -w -O2 -include sys/vfs.h -o /usr/local/bin/bsdfiler ./*.c \
     && test -x /usr/local/bin/bsdfiler
 
-FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979
 RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
       socat procps \
     && rm -rf /var/lib/apt/lists/*

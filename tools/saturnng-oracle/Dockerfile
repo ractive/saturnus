@@ -5,7 +5,7 @@
 
 # The base image pinned by digest (the multi-arch index of trixie-slim as
 # of 2026-11-30); bump it deliberately for security updates.
-FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS build
+FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979 AS build
 ARG SATURNNG_COMMIT=3f467d2daf0a2c0abc3929a637df77b8e74468aa
 RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
       build-essential pkg-config git ca-certificates curl unzip \
@@ -31,7 +31,7 @@ RUN mkdir /roms && cd /roms \
     && test "$(stat -c %s gxrom-r)" = 524288 \
     && test "$(stat -c %s sxrom-j)" = 262144
 
-FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979
 RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
       libgtk-4-1 libncursesw6 liblua5.4-0 zlib1g socat tmux procps \
     && rm -rf /var/lib/apt/lists/*
